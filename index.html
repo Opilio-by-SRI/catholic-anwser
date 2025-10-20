@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catholic Wiki — Bible Responses</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: #f9fafb;
+      color: #111827;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    p.description {
+      color: #4b5563;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px #e0e7ff;
+    }
+    .card {
+      background-color: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+    }
+    .card-title {
+      font-weight: 500;
+      margin: 0;
+    }
+    .tags {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+    }
+    .card-content {
+      background-color: #f9fafb;
+      padding: 1rem 1.25rem;
+      border-top: 1px solid #e5e7eb;
+    }
+    .verses {
+      margin-bottom: 0.75rem;
+    }
+    .verse-tag {
+      display: inline-block;
+      background-color: white;
+      border: 1px solid #d1d5db;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      margin-right: 0.25rem;
+      margin-bottom: 0.25rem;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .verse-tag:hover {
+      background-color: #eef2ff;
+      color: #1e40af;
+    }
+    .commentary {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.4;
+    }
+    footer {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Catholic Wiki — Bible Responses</h1>
+    <p class="description">Find Bible verses & short commentaries for common objections to Catholic teaching.</p>
+    <input type="text" id="search" placeholder="Search by tag, word, or phrase (e.g. 'works')" />
+
+    <div id="list"></div>
+
+    <footer>
+      Tip: edit the <code>data</code> array in the script to add more Q&A entries. Keep verses as references only (e.g. "Mt 12,34").
+    </footer>
+  </div>
+
+  <script>
+    const data = [
+      {
+    id: 'salvation-faith-works',
+    title: 'Catholicism is wrong because they believe in salvation through faith and works',
+    tags: ['works', 'faith', 'salvation'],
+    verses: ['jas 2,14-26', 'mt 7,21'],
+    commentary: 'Catholic teaching holds that salvation is by grace through faith, but the Church also teaches that faith without works is dead (James 2). Justification is initiated by grace through faith, and works are the fruit of cooperation with that grace.'
+  },
+  {
+    id: 'priesthood-bible',
+    title: 'Why do Catholics have priests if the Bible teaches the priesthood of all believers?',
+    tags: ['priesthood', 'ordination', 'ministry'],
+    verses: ['heb 5,1-4', 'mt 16,18-19'],
+    commentary: 'Catholic theology distinguishes between the common priesthood of all believers and the ministerial priesthood. Ordained priests serve in a sacramental role, following apostolic tradition.'
+  },
+  {
+    id: 'mary-intercession',
+    title: 'Why do Catholics pray to Mary?',
+    tags: ['mary', 'intercession', 'saints'],
+    verses: ['jn 2,1-11', 'rev 12,1', 'lk 1,48'],
+    commentary: 'Catholics do not worship Mary but ask for her intercession, as one might ask a friend to pray for them. Scripture shows Mary’s unique role in salvation history and her continued care for believers.'
+  },
+  {
+    id: 'purgatory-biblical',
+    title: 'Purgatory is not in the Bible',
+    tags: ['purgatory', 'afterlife', 'salvation'],
+    verses: ['2 mac 12,44-46', '1 cor 3,13-15', 'mt 12,32'],
+    commentary: 'The doctrine of purgatory is rooted in the biblical idea that some sins can be forgiven after death and that we are purified before entering heaven. It reflects God’s mercy and justice.'
+  },
+  {
+    id: 'confession-priest',
+    title: 'Why confess sins to a priest instead of directly to God?',
+    tags: ['confession', 'sacraments', 'forgiveness'],
+    verses: ['jn 20,22-23', 'jas 5,16'],
+    commentary: 'Jesus gave the apostles authority to forgive sins. The priest acts in persona Christi, offering both God’s forgiveness and spiritual counsel. Confession also humbles us and strengthens repentance.'
+  },
+  {
+    id: 'eucharist-symbol',
+    title: 'Isn’t the Eucharist just a symbol?',
+    tags: ['eucharist', 'real presence', 'mass'],
+    verses: ['jn 6,51-58', '1 cor 10,16', 'lk 22,19'],
+    commentary: 'Jesus’ words “This is my body” are taken literally in Catholic belief. The Eucharist is the real presence of Christ under the appearance of bread and wine, as affirmed by early Christian tradition.'
+  },
+  {
+    id: 'bible-alone',
+    title: 'The Bible alone is sufficient for faith (Sola Scriptura)',
+    tags: ['bible', 'tradition', 'authority'],
+    verses: ['2 thess 2,15', '1 tim 3,15', 'jn 21,25'],
+    commentary: 'Catholics honor Scripture as God’s Word but also uphold Sacred Tradition as part of the same divine revelation. The Church existed before the New Testament was completed and helped preserve it.'
+  },
+  {
+    id: 'pope-authority',
+    title: 'Why does the Pope have authority over the Church?',
+    tags: ['pope', 'authority', 'church'],
+    verses: ['mt 16,18-19', 'jn 21,15-17', 'lk 22,32'],
+    commentary: 'Christ gave Peter special authority among the apostles. The Pope, as Peter’s successor, serves as the visible head of the Church and guardian of unity and doctrine.'
+  },
+  {
+    id: 'tradition-vs-bible',
+    title: 'Why follow Church Tradition if we have the Bible?',
+    tags: ['tradition', 'scripture', 'teaching'],
+    verses: ['2 thess 2,15', '1 cor 11,2'],
+    commentary: 'Sacred Tradition and Sacred Scripture form one deposit of faith. The apostles handed down teachings by word and letter, both guided by the Holy Spirit.'
+  },
+  {
+    id: 'saints-prayers',
+    title: 'Why pray to saints?',
+    tags: ['saints', 'intercession', 'prayer'],
+    verses: ['rev 5,8', 'rev 8,3-4', 'heb 12,1'],
+    commentary: 'The saints are alive in Christ and intercede for us before God. Asking their prayers does not replace praying to God but joins us in the communion of saints.'
+  },
+  {
+    id: 'mary-sinless',
+    title: 'How can Mary be sinless if all have sinned?',
+    tags: ['mary', 'immaculate conception', 'sin'],
+    verses: ['lk 1,28', 'gen 3,15'],
+    commentary: 'Through God’s grace, Mary was preserved from original sin to be a pure vessel for Christ. This privilege came from Christ’s future merits, not apart from them.'
+  },
+  {
+    id: 'infant-baptism',
+    title: 'Why do Catholics baptize infants?',
+    tags: ['baptism', 'infants', 'sacraments'],
+    verses: ['acts 16,15', 'acts 16,33', 'jn 3,5'],
+    commentary: 'Baptism removes original sin and makes one a child of God. The early Church baptized whole households, and infants are included in God’s covenant, just as circumcision did under the Old Law.'
+  },
+  {
+    id: 'transubstantiation',
+    title: 'What is transubstantiation?',
+    tags: ['eucharist', 'real presence', 'mass'],
+    verses: ['lk 22,19-20', 'jn 6,55', '1 cor 11,27'],
+    commentary: 'Transubstantiation means the substance of bread and wine becomes the Body and Blood of Christ, while the appearances remain. This expresses the mystery of Christ’s real presence in the Eucharist.'
+  },
+  {
+    id: 'faith-alone',
+    title: 'Aren’t we justified by faith alone?',
+    tags: ['faith', 'justification', 'salvation'],
+    verses: ['jas 2,24', 'rom 2,6-7'],
+    commentary: 'The Bible never says we are justified by “faith alone.” It teaches that we are justified by faith working through love. Grace enables our faith to bear fruit in good works.'
+  },
+  {
+    id: 'statues-idolatry',
+    title: 'Aren’t statues and images idolatry?',
+    tags: ['statues', 'idolatry', 'worship'],
+    verses: ['ex 25,18-20', 'num 21,8-9', 'col 1,15'],
+    commentary: 'Catholics do not worship statues; they use them as visual reminders of God’s work and the saints. God Himself commanded sacred images in the Old Testament as aids to devotion.'
+  },
+  {
+    id: 'mass-sacrifice',
+    title: 'Why does the Church call the Mass a sacrifice?',
+    tags: ['mass', 'sacrifice', 'eucharist'],
+    verses: ['1 cor 10,16-18', 'heb 9,23-26'],
+    commentary: 'The Mass makes present the one sacrifice of Christ in an unbloody manner. It is not a new sacrifice but a re-presentation of Calvary through the Eucharist.'
+  },
+  {
+    id: 'celibacy-priests',
+    title: 'Why can’t priests marry?',
+    tags: ['priesthood', 'celibacy', 'discipline'],
+    verses: ['mt 19,12', '1 cor 7,32-35'],
+    commentary: 'Priestly celibacy is a discipline that allows priests to serve God with undivided devotion. Jesus Himself lived celibately as a sign of total dedication to the Father.'
+  },
+  {
+    id: 'church-authority',
+    title: 'Why trust the Catholic Church’s authority?',
+    tags: ['church', 'authority', 'truth'],
+    verses: ['mt 28,18-20', '1 tim 3,15'],
+    commentary: 'Jesus founded one Church with authority to teach in His name. The Catholic Church preserves apostolic succession and the fullness of truth handed down from Christ.'
+  },
+  {
+    id: 'rosary-biblical',
+    title: 'Is the Rosary biblical?',
+    tags: ['rosary', 'prayer', 'mary'],
+    verses: ['lk 1,28', 'lk 1,42', 'mt 6,9-13'],
+    commentary: 'The Rosary is a meditative prayer rooted in Scripture, combining the Our Father and Hail Mary with meditation on Christ’s life. It draws believers closer to the Gospel mysteries.'
+  },
+  {
+    id: 'sunday-worship',
+    title: 'Why do Catholics worship on Sunday instead of Saturday?',
+    tags: ['sabbath', 'worship', 'church'],
+    verses: ['acts 20,7', '1 cor 16,2', 'rev 1,10'],
+    commentary: 'Christ rose from the dead on Sunday, the first day of the week. The early Christians gathered on this day to celebrate the Resurrection, which became the Lord’s Day.'
+  },
+  {
+    id: 'scripture-canon',
+    title: 'Who decided which books belong in the Bible?',
+    tags: ['bible', 'canon', 'tradition'],
+    verses: ['2 thess 2,15', '1 tim 3,15'],
+    commentary: 'The Catholic Church, guided by the Holy Spirit, discerned the canon of Scripture in the 4th century. The same authority that compiled the Bible safeguards its true interpretation.'
+  },
+  {
+    id: 'good-works-reward',
+    title: 'Do Catholics believe we can earn heaven by good works?',
+    tags: ['grace', 'works', 'salvation'],
+    verses: ['eph 2,8-10', 'phil 2,12-13'],
+    commentary: 'Catholics believe salvation is a gift of grace. Good works are the result of grace working in us—they do not earn salvation but express our living faith and cooperation with God.'
+  },
+  {
+    id: 'mary-queen-heaven',
+    title: 'Why call Mary the Queen of Heaven?',
+    tags: ['mary', 'queen', 'heaven'],
+    verses: ['1 kgs 2,19', 'rev 12,1'],
+    commentary: 'In the Old Testament, the mother of the king held the title of queen. Mary, as the mother of Christ the King, shares in His royal dignity as Queen of Heaven and intercessor for His people.'
+  },
+  {
+    id: 'crucifix-images',
+    title: 'Why do Catholics display the crucifix?',
+    tags: ['crucifix', 'cross', 'devotion'],
+    verses: ['1 cor 1,23', 'gal 2,20'],
+    commentary: 'The crucifix reminds us of Christ’s sacrifice and love. It is not a sign of defeat but of victory over sin and death through the Cross.'
+  },
+  {
+    id: 'intercession-necessary',
+    title: 'Why ask others to pray for us when we can pray directly to God?',
+    tags: ['intercession', 'prayer', 'community'],
+    verses: ['1 tim 2,1-4', 'jas 5,16'],
+    commentary: 'Scripture encourages believers to pray for one another. Intercessory prayer reflects the unity of the Body of Christ and the love that binds believers together.'
+  },
+  {
+    id: 'eucharist-sacrifice',
+    title: 'Why repeat the Eucharist if Christ’s sacrifice was once for all?',
+    tags: ['eucharist', 'sacrifice', 'mass'],
+    verses: ['heb 9,24-26', 'lk 22,19'],
+    commentary: 'The Eucharist makes present the one eternal sacrifice of Christ in time. It does not repeat it but allows us to participate in its saving power.'
+  },
+  {
+    id: 'baptism-necessary',
+    title: 'Is baptism necessary for salvation?',
+    tags: ['baptism', 'salvation', 'grace'],
+    verses: ['jn 3,5', 'mk 16,16', 'acts 2,38'],
+    commentary: 'Jesus taught that baptism is necessary to enter the kingdom of God. It is the ordinary means by which we receive sanctifying grace and become members of His Body.'
+  },
+  {
+    id: 'church-one-true',
+    title: 'Why do Catholics claim to be the one true Church?',
+    tags: ['church', 'unity', 'truth'],
+    verses: ['mt 16,18', 'jn 17,21', 'eph 4,4-5'],
+    commentary: 'Christ founded one Church, not many. The Catholic Church maintains apostolic succession and unity in faith, sacraments, and governance as the visible continuation of Christ’s body on earth.'
+  },
+  {
+    id: 'holy-water',
+    title: 'Why use holy water?',
+    tags: ['sacramentals', 'blessing', 'purity'],
+    verses: ['num 5,17', 'jn 19,34'],
+    commentary: 'Holy water is a sacramental that reminds us of baptism and signifies purification. It is blessed by the Church to inspire faith and devotion.'
+  },
+  {
+    id: 'confession-biblical',
+    title: 'Is confession to a priest really biblical?',
+    tags: ['confession', 'forgiveness', 'sacraments'],
+    verses: ['jn 20,22-23', 'acts 19,18'],
+    commentary: 'After His resurrection, Christ gave His apostles authority to forgive sins. The sacrament of reconciliation continues that ministry of mercy through ordained priests.'
+  },
+  {
+    id: 'faith-tradition-balance',
+    title: 'How do faith and Tradition work together?',
+    tags: ['faith', 'tradition', 'scripture'],
+    verses: ['2 thess 2,15', 'jn 16,13'],
+    commentary: 'Faith receives divine revelation through Scripture and Tradition. The Holy Spirit guides the Church to interpret both faithfully, preserving unity in truth.'
+  }
+    ];
+
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+
+    function getBibleUrl(ref) {
+      // Extract book and chapter from reference
+      const match = ref.match(/([1-3]?\s?[A-Za-z]+)\s?(\d+)/);
+      if (!match) return 'https://bible.usccb.org';
+
+      let book = match[1].trim().toLowerCase();
+      const chapter = match[2];
+
+      const bookMap = {
+        'gen': 'genesis', 'ex': 'exodus', 'lev': 'leviticus', 'num': 'numbers', 'deut': 'deuteronomy',
+        'jos': 'joshua', 'judg': 'judges', 'rut': 'ruth', '1 sam': '1samuel', '2 sam': '2samuel',
+        '1 kgs': '1kings', '2 kgs': '2kings', '1 chr': '1chronicles', '2 chr': '2chronicles', 'ezra': 'ezra',
+        'neh': 'nehemiah', 'tob': 'tobit', 'jdt': 'judith', 'est': 'esther', 'job': 'job', 'ps': 'psalms',
+        'prov': 'proverbs', 'eccl': 'ecclesiastes', 'song': 'songofsongs', 'wis': 'wisdom', 'sir': 'sirach',
+        'isa': 'isaiah', 'jer': 'jeremiah', 'lam': 'lamentations', 'bar': 'baruch', 'ezek': 'ezekiel', 'dan': 'daniel',
+        'hos': 'hosea', 'joel': 'joel', 'amos': 'amos', 'obad': 'obadiah', 'jon': 'jonah', 'mic': 'micah',
+        'nah': 'nahum', 'hab': 'habakkuk', 'zep': 'zephaniah', 'hag': 'haggai', 'zec': 'zechariah', 'mal': 'malachi',
+        'mt': 'matthew', 'mk': 'mark', 'lk': 'luke', 'jn': 'john', 'acts': 'acts', 'rom': 'romans',
+        '1 cor': '1corinthians', '2 cor': '2corinthians', 'gal': 'galatians', 'eph': 'ephesians',
+        'phil': 'philippians', 'col': 'colossians', '1 thess': '1thessalonians', '2 thess': '2thessalonians',
+        '1 tim': '1timothy', '2 tim': '2timothy', 'tit': 'titus', 'phlm': 'philemon', 'heb': 'hebrews',
+        'jas': 'james', '1 pt': '1peter', '2 pt': '2peter', '1 jn': '1john', '2 jn': '2john', '3 jn': '3john',
+        'jude': 'jude', 'rev': 'revelation'
+      };
+
+      for (const key in bookMap) {
+        if (book.startsWith(key)) {
+          book = bookMap[key];
+          break;
+        }
+      }
+
+      return `https://bible.usccb.org/bible/${book}/${chapter}`;
+    }
+
+    function renderList(filter = '') {
+      const query = filter.trim().toLowerCase();
+      listEl.innerHTML = '';
+
+      const filtered = data.filter(item => {
+        return (
+          item.title.toLowerCase().includes(query) ||
+          item.tags.some(t => t.toLowerCase().includes(query)) ||
+          item.commentary.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="color:#6b7280; text-align:center; margin-top:1rem;">No results found.</div>';
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+        header.innerHTML = `<div><div class='card-title'>${item.title}</div><div class='tags'>Tags: ${item.tags.join(', ')}</div></div><div>▸</div>`;
+
+        const content = document.createElement('div');
+        content.className = 'card-content';
+        content.style.display = 'none';
+
+        const verseLinks = item.verses.map(v => {
+          const url = getBibleUrl(v);
+          return `<a href='${url}' target='_blank' class='verse-tag' title='Open ${v} on USCCB Bible'>${v}</a>`;
+        }).join('');
+
+        content.innerHTML = `
+          <div class='verses'><strong>Verses:</strong> ${verseLinks}</div>
+          <div class='commentary'><strong>Commentary:</strong> ${item.commentary}</div>
+        `;
+
+        header.addEventListener('click', () => {
+          const open = content.style.display === 'block';
+          document.querySelectorAll('.card-content').forEach(el => el.style.display = 'none');
+          document.querySelectorAll('.card-header div:last-child').forEach(el => el.textContent = '▸');
+          if (!open) {
+            content.style.display = 'block';
+            header.querySelector('div:last-child').textContent = '▾';
+          }
+        });
+
+        card.appendChild(header);
+        card.appendChild(content);
+        listEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener('input', e => {
+      renderList(e.target.value);
+    });
+
+    renderList();
+  </script>
+</body>
+</html>
